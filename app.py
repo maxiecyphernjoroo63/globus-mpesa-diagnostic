@@ -140,6 +140,10 @@ def initialize_database():
     logger.info("DATABASE INITIALIZED | path=%s", DATABASE)
 
 
+# Create the table when Flask imports this module under Gunicorn.
+initialize_database()
+
+
 # -------------------------------
 # BASIC ROUTES
 # -------------------------------
@@ -368,8 +372,6 @@ def validation():
 # -------------------------------
 
 if __name__ == "__main__":
-
-    initialize_database()
 
     print("------------------------------------")
     print("GlobusSky M-Pesa C2B Diagnostic Server")
