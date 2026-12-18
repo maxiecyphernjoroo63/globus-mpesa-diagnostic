@@ -344,6 +344,7 @@ def confirmation():
 # -------------------------------
 
 @app.route("/validation", methods=["POST"])
+@app.route("/MPESA/validation", methods=["POST"])
 def validation():
 
     payload = request.get_json(silent=True)
